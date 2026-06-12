@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTC Transaction Explorer (Demo)</title>
+
+<style>
+:root{
+    --bg:#0b1220;
+    --panel:#131c2e;
+    --panel2:#19243a;
+    --border:#26344f;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+    --green:#22c55e;
+    --green-bg:#0f2e1c;
+    --blue:#60a5fa;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    padding:30px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+}
+
+.badge{
+    background:var(--green-bg);
+    color:#86efac;
+    border:1px solid #14532d;
+    padding:8px 14px;
+    border-radius:999px;
+    font-weight:600;
+}
+
+.demo{
+    background:#3b1d1d;
+    color:#fecaca;
+    border:1px solid #7f1d1d;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:18px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.label{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:6px;
+}
+
+.value{
+    font-size:15px;
+    word-break:break-all;
+}
+
+.txid{
+    color:var(--blue);
+}
+
+.section-title{
+    margin-bottom:15px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.address-box{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px;
+}
+
+.copy-btn{
+    margin-top:10px;
+    background:#23314f;
+    border:none;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.arrow{
+    text-align:center;
+    font-size:32px;
+    color:var(--green);
+    margin:10px 0;
+}
+
+.status{
+    color:#86efac;
+    font-weight:700;
+}
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table td{
+    border-bottom:1px solid var(--border);
+    padding:12px;
+}
+
+.footer{
+    text-align:center;
+    color:var(--muted);
+    margin-top:20px;
+}
+</style>
+
+<script>
+function copyText(text){
+    navigator.clipboard.writeText(text);
+    alert("Скопировано");
+}
+</script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">Bitcoin Explorer</div>
+        <div class="badge">✔ Confirmed</div>
+    </div>
+       
+    </div>
+
+    <div class="card">
+        <div class="section-title">Transaction Overview</div>
+
+        <div class="label">Transaction Hash (TXID)</div>
+        <div class="value txid">
+            c861433c90803549e8b6d1c01221a5483d63cd622c04acaf13e6da62305beb7s
+        </div>
+
+        <button class="copy-btn"
+        onclick="copyText('c861433c90803549e8b6d1c01221a5483d63cd622c04acaf13e6da62305beb7s')">
+            Copy TXID
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="grid">
+
+            <div>
+                <div class="label">Status</div>
+                <div class="value status">Confirmed</div>
+            </div>
+
+            <div>
+                <div class="label">Date & Time</div>
+                <div class="value">10 June 2026 • 15:20 UTC</div>
+            </div>
+
+            <div>
+                <div class="label">Block Height</div>
+                <div class="value">901245</div>
+            </div>
+
+            <div>
+                <div class="label">Confirmations</div>
+                <div class="value">32,000</div>
+            </div>
+
+            <div>
+                <div class="label">Transaction Size</div>
+                <div class="value">248 Bytes</div>
+            </div>
+
+            <div>
+                <div class="label">Network Fee</div>
+                <div class="value">0.00012000 BTC</div>
+            </div>
+
+            <div>
+                <div class="label">Amount Transferred</div>
+                <div class="value">0.823362 BTC</div>
+            </div>
+
+            <div>
+                <div class="label">Network</div>
+                <div class="value">Bitcoin Mainnet</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="section-title">Inputs</div>
+
+        <div class="address-box">
+            <div class="label">Sender Address</div>
+            <div class="value">
+                bc1qhgymedac8t6xs2ths8vap6an44y2pg05mf54y0
+            </div>
+
+            <button class="copy-btn"
+            onclick="copyText('bc1qhgymedac8t6xs2ths8vap6an44y2pg05mf54y0')">
+                Copy Address
+            </button>
+        </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="card">
+        <div class="section-title">Outputs</div>
+
+        <div class="address-box">
+            <div class="label">Recipient Address</div>
+            <div class="value">
+                1N8Pu4XxRbJ65GSDFBJSrNdt1SqZDSF8VV
+            </div>
+
+            <button class="copy-btn"
+            onclick="copyText('1N8Pu4XxRbJ65GSDFBJSrNdt1SqZDSF8VV')">
+                Copy Address
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="section-title">Technical Details</div>
+
+        <table class="table">
+            <tr>
+                <td>Version</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>Lock Time</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>Weight</td>
+                <td>992 WU</td>
+            </tr>
+            <tr>
+                <td>Virtual Size</td>
+                <td>248 vBytes</td>
+            </tr>
+            <tr>
+                <td>Fee Rate</td>
+                <td>48.3 sat/vB</td>
+            </tr>
+            <tr>
+                <td>Included In Block</td>
+                <td>901245</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="footer">
+        Bitcoin Transaction Explorer • Demo Interface
+    </div>
+
+</div>
+
+</body>
+</html>
